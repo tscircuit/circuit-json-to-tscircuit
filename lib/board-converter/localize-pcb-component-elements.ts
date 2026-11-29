@@ -2,7 +2,6 @@ import { transformPCBElements } from "@tscircuit/circuit-json-util"
 import type { AnyCircuitElement, LayerRef, PcbComponent } from "circuit-json"
 import {
   type Matrix,
-  applyToPoint,
   compose,
   decomposeTSR,
   flipY,
@@ -10,11 +9,7 @@ import {
   rotateDEG,
   translate,
 } from "transformation-matrix"
-
-type PcbSilkscreenGraphic = Extract<
-  AnyCircuitElement,
-  { type: "pcb_silkscreen_graphic" }
->
+import { transformSilkscreenGraphic } from "./transform-silkscreen-graphic"
 
 const FLOATING_POINT_NOISE_THRESHOLD = 1e-12
 const LOCAL_COORDINATE_DECIMAL_PLACES = 12
@@ -51,29 +46,6 @@ const normalizeRoutableElementCoordinates = (
     element.x = Number(element.x.toFixed(LOCAL_COORDINATE_DECIMAL_PLACES))
     element.y = Number(element.y.toFixed(LOCAL_COORDINATE_DECIMAL_PLACES))
   }
-}
-
-const transformSilkscreenGraphic = ({
-  absoluteToComponentLocalTransform,
-  graphic,
-}: {
-  absoluteToComponentLocalTransform: Matrix
-  graphic: PcbSilkscreenGraphic
-}): void => {
-  if (graphic.shape !== "brep") return
-
-  graphic.brep_shape.outer_ring.vertices =
-    graphic.brep_shape.outer_ring.vertices.map((vertex) =>
-      applyToPoint(absoluteToComponentLocalTransform, vertex),
-    )
-  graphic.brep_shape.inner_rings = graphic.brep_shape.inner_rings.map(
-    (ring) => ({
-      ...ring,
-      vertices: ring.vertices.map((vertex) =>
-        applyToPoint(absoluteToComponentLocalTransform, vertex),
-      ),
-    }),
-  )
 }
 
 const normalizeDegrees = (degrees: number): number =>
@@ -245,6 +217,7 @@ export const localizePcbComponentElements = ({
       transformSilkscreenGraphic({
         absoluteToComponentLocalTransform,
         graphic: localElement,
+        isMirrored: pcbComponent.layer === "bottom",
       })
     }
   }
