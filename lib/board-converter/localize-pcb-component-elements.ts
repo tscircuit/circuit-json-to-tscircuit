@@ -240,12 +240,47 @@ export const localizePcbComponentElements = ({
     absoluteToComponentLocalTransform,
   )
 
+  const linearTransform: Matrix = {
+    ...absoluteToComponentLocalTransform,
+    e: 0,
+    f: 0,
+  }
+
   for (const localElement of localComponentElements) {
     if (localElement.type === "pcb_silkscreen_graphic") {
       transformSilkscreenGraphic({
         absoluteToComponentLocalTransform,
         graphic: localElement,
       })
+    } else if (localElement.type === "pcb_fabrication_note_rect") {
+      if (localElement.center) {
+        localElement.center = applyToPoint(
+          absoluteToComponentLocalTransform,
+          localElement.center,
+        )
+      }
+    } else if (
+      localElement.type === "pcb_fabrication_note_dimension" ||
+      localElement.type === "pcb_note_dimension"
+    ) {
+      if (localElement.from) {
+        localElement.from = applyToPoint(
+          absoluteToComponentLocalTransform,
+          localElement.from,
+        )
+      }
+      if (localElement.to) {
+        localElement.to = applyToPoint(
+          absoluteToComponentLocalTransform,
+          localElement.to,
+        )
+      }
+      if (localElement.offset_direction) {
+        localElement.offset_direction = applyToPoint(
+          linearTransform,
+          localElement.offset_direction,
+        )
+      }
     }
   }
 
