@@ -960,8 +960,8 @@ exports[`TI LMG342X-BB-EVM Circuit JSON to tscircuit round trip 1`] = `
     <courtyardoutline outline={[{"x":-2.350000379999983,"y":1.1750014600000007},{"x":-2.350000379999983,"y":-1.1749989200000002},{"x":2.3500003800000115,"y":-1.1749989200000002},{"x":2.3500003800000115,"y":1.1750014600000007}]} layer="top" />
           </footprint>} />
     <chip name="R9" pcbX={10.540999999999997} pcbY={-4.381500000000003} pcbRotation="270deg" layer="bottom" noSchematicRepresentation pinLabels={{"pin2":["2","pin2","imported_pcb_port_164"],"pin1":["1","pin1","imported_pcb_port_165"]}} obstructsWithinBounds={false} footprint={<footprint>
-            <smtpad portHints={["imported_pcb_port_164","2"]} pcbX="-0.71120254mm" pcbY="0mm" layer="top" solderMaskMargin="0.04999989999999999mm" width="0.762mm" height="0.762mm" ccwRotation={0} shape="rotated_rect" />
-    <smtpad portHints={["imported_pcb_port_165","1"]} pcbX="0.71119746mm" pcbY="0mm" layer="top" solderMaskMargin="0.04999989999999999mm" width="0.762mm" height="0.762mm" ccwRotation={0} shape="rotated_rect" />
+            <smtpad portHints={["imported_pcb_port_164","2"]} pcbX="-0.71120254mm" pcbY="0mm" layer="top" solderMaskMargin="0.04999989999999999mm" width="0.762mm" height="0.762mm" ccwRotation={180} shape="rotated_rect" />
+    <smtpad portHints={["imported_pcb_port_165","1"]} pcbX="0.71119746mm" pcbY="0mm" layer="top" solderMaskMargin="0.04999989999999999mm" width="0.762mm" height="0.762mm" ccwRotation={180} shape="rotated_rect" />
     <silkscreenline x1={1.3208000000000055} y1={0} x2={1.3208000000000055} y2={0.6096000000000004} strokeWidth={0.17779999999999999} />
     <silkscreenline x1={0.43180000000000973} y1={0.6096000000000004} x2={1.3208000000000055} y2={0.6096000000000004} strokeWidth={0.17779999999999999} />
     <silkscreenline x1={0.43180000000000973} y1={-0.6096000000000004} x2={1.3208000000000055} y2={-0.6096000000000004} strokeWidth={0.17779999999999999} />
@@ -1013,8 +1013,8 @@ exports[`TI LMG342X-BB-EVM Circuit JSON to tscircuit round trip 1`] = `
     <courtyardoutline outline={[{"x":1.5500019800000047,"y":0.7249998200000078},{"x":1.5500019800000047,"y":-0.7249998200000078},{"x":-1.5499994400000077,"y":-0.7249998200000078},{"x":-1.5499994400000077,"y":0.7249998200000078}]} layer="top" />
           </footprint>} />
     <chip name="R4" pcbX={4.452749539999999} pcbY={3.492652399999997} pcbRotation="180deg" layer="bottom" noSchematicRepresentation pinLabels={{"pin2":["2","pin2","imported_pcb_port_210"],"pin1":["1","pin1","imported_pcb_port_211"]}} obstructsWithinBounds={false} footprint={<footprint>
-            <smtpad portHints={["imported_pcb_port_210","2"]} pcbX="-0.71120254mm" pcbY="0mm" layer="top" solderMaskMargin="0.04999989999999999mm" width="0.762mm" height="0.762mm" ccwRotation={0} shape="rotated_rect" />
-    <smtpad portHints={["imported_pcb_port_211","1"]} pcbX="0.71119746mm" pcbY="0mm" layer="top" solderMaskMargin="0.04999989999999999mm" width="0.762mm" height="0.762mm" ccwRotation={0} shape="rotated_rect" />
+            <smtpad portHints={["imported_pcb_port_210","2"]} pcbX="-0.71120254mm" pcbY="0mm" layer="top" solderMaskMargin="0.04999989999999999mm" width="0.762mm" height="0.762mm" ccwRotation={180} shape="rotated_rect" />
+    <smtpad portHints={["imported_pcb_port_211","1"]} pcbX="0.71119746mm" pcbY="0mm" layer="top" solderMaskMargin="0.04999989999999999mm" width="0.762mm" height="0.762mm" ccwRotation={180} shape="rotated_rect" />
     <silkscreenline x1={1.3207999999999913} y1={0.6096000000000004} x2={1.3207999999999913} y2={0} strokeWidth={0.17779999999999999} />
     <silkscreenline x1={0.43180000000000973} y1={0.6096000000000004} x2={1.3207999999999913} y2={0.6096000000000004} strokeWidth={0.17779999999999999} />
     <silkscreenline x1={0.43180000000000973} y1={-0.6096000000000004} x2={1.3207999999999913} y2={-0.6096000000000004} strokeWidth={0.17779999999999999} />
@@ -1338,8 +1338,8 @@ exports[`TI LMG342X-BB-EVM Circuit JSON to tscircuit round trip 1`] = `
     <courtyardoutline outline={[{"x":3.050001519999995,"y":1.950001180000001},{"x":3.050001519999995,"y":-1.949998640000004},{"x":-3.049998979999998,"y":-1.949998640000004},{"x":-3.049998979999998,"y":1.950001180000001}]} layer="top" />
           </footprint>} />
     <chip name="CIN3" pcbX={-8.762999999999991} pcbY={-26.860499999999995} pcbRotation="90deg" layer="bottom" noSchematicRepresentation pinLabels={{"pin1":["1","pin1","imported_pcb_port_206"],"pin2":["2","pin2","imported_pcb_port_207"]}} obstructsWithinBounds={false} footprint={<footprint>
-            <smtpad portHints={["imported_pcb_port_206","1"]} pcbX="2.159mm" pcbY="0mm" layer="top" solderMaskMargin="0.04999989999999999mm" width="1.524mm" height="3.556mm" ccwRotation={0} shape="rotated_rect" />
-    <smtpad portHints={["imported_pcb_port_207","2"]} pcbX="-2.159mm" pcbY="0mm" layer="top" solderMaskMargin="0.04999989999999999mm" width="1.524mm" height="3.556mm" ccwRotation={0} shape="rotated_rect" />
+            <smtpad portHints={["imported_pcb_port_206","1"]} pcbX="2.159mm" pcbY="0mm" layer="top" solderMaskMargin="0.04999989999999999mm" width="1.524mm" height="3.556mm" ccwRotation={180} shape="rotated_rect" />
+    <smtpad portHints={["imported_pcb_port_207","2"]} pcbX="-2.159mm" pcbY="0mm" layer="top" solderMaskMargin="0.04999989999999999mm" width="1.524mm" height="3.556mm" ccwRotation={180} shape="rotated_rect" />
     <silkscreenline x1={-1.3716000000000008} y1={2.1336000000000013} x2={-3.276599999999995} y2={2.1336000000000013} strokeWidth={0.17779999999999999} />
     <silkscreenline x1={-3.276599999999995} y1={2.1336000000000013} x2={-3.276599999999995} y2={0} strokeWidth={0.17779999999999999} />
     <silkscreenline x1={3.276600000000002} y1={2.1336000000000013} x2={3.276600000000002} y2={0} strokeWidth={0.17779999999999999} />

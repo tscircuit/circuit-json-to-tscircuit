@@ -105,13 +105,53 @@ const getTransformedCcwRotationDegrees = ({
   return normalizeDegrees((transformedRotation * 180) / Math.PI)
 }
 
+const getLocalizedPrimitiveCcwRotationDegrees = ({
+  absoluteCcwRotationDegrees,
+  absoluteToComponentLocalRotationTransform,
+  componentCcwRotationDegrees,
+  componentLayer,
+  elementType,
+}: {
+  absoluteCcwRotationDegrees: number
+  absoluteToComponentLocalRotationTransform: Matrix
+  componentCcwRotationDegrees: number
+  componentLayer: PcbComponent["layer"]
+  elementType: AnyCircuitElement["type"]
+}): number => {
+  if (componentLayer !== "bottom") {
+    return getTransformedCcwRotationDegrees({
+      absoluteCcwRotationDegrees,
+      absoluteToComponentLocalRotationTransform,
+    })
+  }
+
+  // Invert @tscircuit/core's bottom-layer mirror+rotation conventions per primitive.
+  if (elementType === "pcb_plated_hole") {
+    return normalizeDegrees(
+      absoluteCcwRotationDegrees + componentCcwRotationDegrees - 180,
+    )
+  }
+  if (elementType === "pcb_courtyard_rect") {
+    return normalizeDegrees(
+      componentCcwRotationDegrees - absoluteCcwRotationDegrees,
+    )
+  }
+  return normalizeDegrees(
+    180 + componentCcwRotationDegrees - absoluteCcwRotationDegrees,
+  )
+}
+
 const localizePrimitiveRotations = ({
   absoluteComponentElements,
   absoluteToComponentLocalRotationTransform,
+  componentCcwRotationDegrees,
+  componentLayer,
   localComponentElements,
 }: {
   absoluteComponentElements: AnyCircuitElement[]
   absoluteToComponentLocalRotationTransform: Matrix
+  componentCcwRotationDegrees: number
+  componentLayer: PcbComponent["layer"]
   localComponentElements: AnyCircuitElement[]
 }): void => {
   const rotationPropertyNames = [
@@ -137,10 +177,14 @@ const localizePrimitiveRotations = ({
     for (const rotationPropertyName of rotationPropertyNames) {
       const absoluteCcwRotationDegrees = absoluteRotations[rotationPropertyName]
       if (typeof absoluteCcwRotationDegrees !== "number") continue
-      localRotations[rotationPropertyName] = getTransformedCcwRotationDegrees({
-        absoluteCcwRotationDegrees,
-        absoluteToComponentLocalRotationTransform,
-      })
+      localRotations[rotationPropertyName] =
+        getLocalizedPrimitiveCcwRotationDegrees({
+          absoluteCcwRotationDegrees,
+          absoluteToComponentLocalRotationTransform,
+          componentCcwRotationDegrees,
+          componentLayer,
+          elementType: localElement.type,
+        })
     }
   }
 }
@@ -259,6 +303,8 @@ export const localizePcbComponentElements = ({
     absoluteToComponentLocalRotationTransform: inverse(
       componentLocalToAbsoluteTransform,
     ),
+    componentCcwRotationDegrees: pcbComponent.rotation,
+    componentLayer: pcbComponent.layer,
     localComponentElements,
   })
   if (pcbComponent.layer === "bottom") {
