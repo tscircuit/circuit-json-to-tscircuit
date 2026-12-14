@@ -84,32 +84,69 @@ test("reference and literal labels on two footprint instances", async () => {
   }
 })
 
-test.failing(
-  "reference bindings target exact text IDs and render each instance name",
-  async () => {
-    const output = await renderInstances()
-    const silkscreen = output.filter(
-      (text) => text.type === "pcb_silkscreen_text",
-    )
-    expect(silkscreen.map((text) => text.text).sort()).toEqual([
-      "REF**",
-      "REF**",
-      "U1",
-      "U2",
-    ])
-    expect(silkscreen.filter((text) => text.layer === "bottom")).toMatchObject([
-      { text: "U1", anchor_position: { x: -4, y: 2 }, font_size: 1 },
-      { text: "U2", anchor_position: { x: 4, y: 2 }, font_size: 1 },
-    ])
-    expect(
-      output
-        .filter((text) => text.type === "pcb_fabrication_note_text")
-        .map((text) => text.text),
-    ).toEqual(["Ref: U1 / U1", "Ref: U2 / U2"])
-    expect(
-      output
-        .filter((text) => text.type === "pcb_copper_text")
-        .map((text) => text.text),
-    ).toEqual(["U1", "U2"])
-  },
-)
+test("reference bindings target exact text IDs and render each instance name", async () => {
+  const output = await renderInstances()
+  const silkscreen = output.filter(
+    (text) => text.type === "pcb_silkscreen_text",
+  )
+  expect(silkscreen.map((text) => text.text).sort()).toEqual([
+    "REF**",
+    "REF**",
+    "U1",
+    "U2",
+  ])
+  expect(silkscreen.filter((text) => text.layer === "bottom")).toMatchObject([
+    { text: "U1", anchor_position: { x: -4, y: 2 }, font_size: 1 },
+    { text: "U2", anchor_position: { x: 4, y: 2 }, font_size: 1 },
+  ])
+  expect(
+    output
+      .filter((text) => text.type === "pcb_fabrication_note_text")
+      .map((text) => text.text),
+  ).toEqual(["Ref: U1 / U1", "Ref: U2 / U2"])
+  expect(
+    output
+      .filter((text) => text.type === "pcb_copper_text")
+      .map((text) => text.text),
+  ).toEqual(["U1", "U2"])
+})
+
+test("reference composite literals are emitted as JavaScript strings", async () => {
+  const prefix = 'Ω " \\ ` ${UNKNOWN} & '
+  const tsx = convertCircuitJsonToTscircuit(
+    circuitJson.map((element) =>
+      element.type === "pcb_silkscreen_text" &&
+      element.pcb_silkscreen_text_id === "literal_label"
+        ? { ...element, text: prefix }
+        : element,
+    ),
+    {
+      componentName: "EscapedReference",
+      referenceTextBindings: { fabrication_label: [prefix, " / ", ""] },
+    },
+  )
+  const output = await runTscircuitCode(`${tsx}
+    export default () => <board width={10} height={10} routingDisabled>
+      <EscapedReference name="U1" />
+    </board>
+  `)
+  expect(
+    output
+      .filter((text) => text.type === "pcb_fabrication_note_text")
+      .map((text) => text.text),
+  ).toEqual([`${prefix}U1 / U1`])
+  expect(
+    output
+      .filter((text) => text.type === "pcb_silkscreen_text")
+      .map((text) => text.text),
+  ).toContain(prefix)
+})
+
+test("unbound text retains literal reference-looking values", () => {
+  const tsx = convertCircuitJsonToTscircuit(circuitJson, {
+    componentName: "LiteralText",
+  })
+  expect(tsx).not.toContain("props.name")
+  expect(tsx).toContain('text="REF**"')
+  expect(tsx).toContain('text="Ref: REF** / REF**"')
+})
