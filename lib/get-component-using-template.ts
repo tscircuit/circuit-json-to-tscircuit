@@ -10,6 +10,8 @@ export interface ComponentTemplateParams {
   circuitJson: AnyCircuitElement[]
   supplierPartNumbers?: Record<string, string[]>
   manufacturerPartNumber?: string
+  /** PCB text IDs mapped to literal segments separated by the instance name. */
+  referenceTextBindings?: Readonly<Record<string, readonly string[]>>
 }
 
 export const getComponentUsingTemplate = ({
@@ -19,8 +21,13 @@ export const getComponentUsingTemplate = ({
   circuitJson,
   supplierPartNumbers,
   manufacturerPartNumber,
+  referenceTextBindings,
 }: ComponentTemplateParams) => {
-  const footprintTsx = generateFootprintTsx(circuitJson)
+  const footprintTsx = generateFootprintTsx(
+    circuitJson,
+    undefined,
+    referenceTextBindings,
+  )
   const symbolTsx = generateSymbolTsx(circuitJson)
   const pinAttributes = getPinAttributes(circuitJson)
   return `

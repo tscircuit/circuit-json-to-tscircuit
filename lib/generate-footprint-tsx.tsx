@@ -19,6 +19,7 @@ import type { FootprintElementConverter } from "./generate-footprint-tsx/convert
 export const generateFootprintTsx = (
   circuitJson: AnyCircuitElement[],
   context?: BoardConversionContext,
+  referenceTextBindings?: Readonly<Record<string, readonly string[]>>,
 ): string | null => {
   const converters: FootprintElementConverter[] = [
     convertHoles,
@@ -37,7 +38,7 @@ export const generateFootprintTsx = (
     convertCourtyard,
   ]
   const elementStrings = converters.flatMap((convert) =>
-    convert(circuitJson, context),
+    convert(circuitJson, context, referenceTextBindings),
   )
 
   if (elementStrings.length === 0) {
