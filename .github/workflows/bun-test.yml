@@ -23,11 +23,3 @@ jobs:
 
       - name: Run tests
         run: bun test
-
-      - name: Save LMG342X comparison for failed tests
-        if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: lmg342x-comparison
-          path: lmg342x-actual.svg
-          retention-days: 2

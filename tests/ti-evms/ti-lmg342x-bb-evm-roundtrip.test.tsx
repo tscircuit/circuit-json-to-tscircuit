@@ -11,9 +11,8 @@ test(
     })
 
     expect(result.generatedTscircuit).toMatchSnapshot()
-    if (process.env.CI) {
-      await Bun.write("lmg342x-actual.svg", result.pcbComparisonSvg)
-    }
+    // Known render difference with tscircuit 0.0.3043-libonly: the bottom
+    // layer has one fewer filled region than with 0.0.2775-libonly.
     // Check every source outline independently of the runtime's pour solver.
     const pours = result.sourceCircuitJson.filter(
       (element) => element.type === "pcb_copper_pour",
