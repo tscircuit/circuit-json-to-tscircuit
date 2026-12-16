@@ -12,7 +12,7 @@ import { getSchematicUsingTemplate } from "./get-schematic-using-template"
 export const convertCircuitJsonToTscircuit = (
   circuitJson: CircuitJson,
   opts: Omit<ComponentTemplateParams, "circuitJson"> &
-    Pick<BoardTemplateParams, "copperPourMode">,
+    Pick<BoardTemplateParams, "copperPourMode" | "preserveTraceNets">,
 ) => {
   // A pcb_board is only present when the circuit json was authored as a
   // board, so it routes to the board converter. A footprint/component import
@@ -24,6 +24,7 @@ export const convertCircuitJsonToTscircuit = (
       circuitJson,
       componentName: opts.componentName,
       copperPourMode: opts.copperPourMode,
+      preserveTraceNets: opts.preserveTraceNets,
     })
   }
 

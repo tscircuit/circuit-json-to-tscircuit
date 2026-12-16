@@ -10,6 +10,7 @@ export type PcbPortSelector = string
 
 export interface BoardConversionContext {
   pcbChipName: string
+  netBySourceTraceId?: Map<string, RuntimeNetName>
   pcbPortIdsWithSafeOriginalHints: Set<PcbPortId>
   portHintByPcbPortId: Map<PcbPortId, ImportedPortHint>
   runtimeNetNameBySourceNetId: Map<SourceNetId, RuntimeNetName>
