@@ -28,12 +28,15 @@ const conversionStages: BoardConverterStage[] = [
 export const convertBoardCircuitJson = ({
   circuitJson,
   componentName,
+  preserveUnassignedPours,
   copperPourMode,
   preserveTraceNets,
 }: {
   circuitJson: AnyCircuitElement[]
   componentName?: string
   preserveTraceNets?: boolean
+  /** Emit connectsTo={null} when supported by the target runtime. */
+  preserveUnassignedPours?: boolean
   copperPourMode?: BoardConverterContext["copperPourMode"]
 }): string => {
   const pcbBoard = circuitJson.find((element) => element.type === "pcb_board")
@@ -50,6 +53,7 @@ export const convertBoardCircuitJson = ({
 
   const context: BoardConverterContext = {
     circuitJson,
+    preserveUnassignedPours,
     copperPourMode,
     footprintConversionContext: createComponentPreservingBoardConversionContext(
       {

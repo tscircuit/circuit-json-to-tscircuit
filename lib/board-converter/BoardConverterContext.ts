@@ -7,6 +7,7 @@ import type {
 
 export interface BoardConverterContext {
   circuitJson: AnyCircuitElement[]
+  preserveUnassignedPours?: boolean
   copperPourMode?: "preserve" | "recompute"
   footprintConversionContext: FootprintConversionContext
   pcbComponentRuntimeNameByPcbComponentId: PcbComponentRuntimeNameByPcbComponentId
