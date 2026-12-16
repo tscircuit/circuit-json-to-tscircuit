@@ -17,16 +17,36 @@ export const DEFAULT_PCB_CHIP_NAME = "ImportedBoard"
 export const createBoardConversionContext = ({
   circuitJson,
   pcbChipName = DEFAULT_PCB_CHIP_NAME,
+  preserveTraceNets,
 }: {
   circuitJson: AnyCircuitElement[]
   pcbChipName?: string
+  preserveTraceNets?: boolean
 }): BoardConversionContext => {
   const sourceNetIdsRequiringSelector =
     getSourceNetIdsRequiringSelector(circuitJson)
+  const routedNets = new Map<string, SourceNetId>()
+  if (preserveTraceNets) {
+    for (const element of circuitJson) {
+      if (element.type !== "source_trace") continue
+      const ids = element.connected_source_net_ids
+      if (ids.length === 1) routedNets.set(element.source_trace_id, ids[0]!)
+    }
+    for (const element of circuitJson) {
+      if (element.type !== "pcb_trace" || !element.source_trace_id) continue
+      const id = routedNets.get(element.source_trace_id)
+      if (id) sourceNetIdsRequiringSelector.add(id)
+    }
+  }
   const runtimeNetNameBySourceNetId = getRuntimeNetNames(
     circuitJson,
     sourceNetIdsRequiringSelector,
   )
+  const netBySourceTraceId = new Map<string, RuntimeNetName>()
+  for (const [traceId, netId] of routedNets) {
+    const name = runtimeNetNameBySourceNetId.get(netId)
+    if (name) netBySourceTraceId.set(traceId, name)
+  }
   const portHintByPcbPortId = new Map<PcbPortId, ImportedPortHint>()
   const sourcePortIdByPcbPortId = new Map<PcbPortId, SourcePortId>()
 
@@ -69,6 +89,7 @@ export const createBoardConversionContext = ({
 
   return {
     pcbChipName,
+    netBySourceTraceId,
     pcbPortIdsWithSafeOriginalHints: new Set<PcbPortId>(),
     portHintByPcbPortId,
     runtimeNetNameBySourceNetId,

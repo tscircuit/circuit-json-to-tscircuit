@@ -15,13 +15,19 @@ type PcbComponentId = PcbComponent["pcb_component_id"]
 export function createComponentPreservingBoardConversionContext({
   circuitJson,
   pcbChipName,
+  preserveTraceNets,
   pcbComponentRuntimeNameByPcbComponentId,
 }: {
   circuitJson: AnyCircuitElement[]
   pcbChipName: string
+  preserveTraceNets?: boolean
   pcbComponentRuntimeNameByPcbComponentId: PcbComponentRuntimeNameByPcbComponentId
 }): BoardConversionContext {
-  const context = createBoardConversionContext({ circuitJson, pcbChipName })
+  const context = createBoardConversionContext({
+    circuitJson,
+    pcbChipName,
+    preserveTraceNets,
+  })
   const pcbComponentsById = new Map<PcbComponentId, PcbComponent>()
 
   for (const element of circuitJson) {
