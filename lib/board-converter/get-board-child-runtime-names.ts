@@ -75,7 +75,7 @@ export const getBoardChildRuntimeNames = (
       ? sourceComponentBySourceComponentId.get(pcbComponent.source_component_id)
       : undefined
     const preferredRuntimeName =
-      sourceComponent?.name ?? `imported_component_${pcbComponentIndex + 1}`
+      sourceComponent?.name || `imported_component_${pcbComponentIndex + 1}`
     const runtimeName = getUnusedRuntimeName({
       preferredRuntimeName,
       usedRuntimeNames,

@@ -58,3 +58,23 @@ test("board conversion disambiguates repeated component names from subcircuits",
     renderedCircuitJson.filter((element) => element.type === "pcb_component"),
   ).toHaveLength(2)
 })
+
+test("empty component names get a unique fallback on the rendered board", async () => {
+  const source = await runTscircuitCode(`
+    export default () => (
+      <board width="12mm" height="8mm">
+        <chip name="imported_component_2" footprint="0402" pcbX="-3mm" />
+        <chip name="" footprint="0402" pcbX="3mm" />
+      </board>
+    )
+  `)
+  const tsx = convertCircuitJsonToTscircuit(source as CircuitJson, {
+    componentName: "ImportedBoard",
+  })
+  const rendered = (await runTscircuitCode(tsx)) as CircuitJson
+  expect(
+    rendered
+      .filter((element) => element.type === "source_component")
+      .map((element) => element.name),
+  ).toEqual(["imported_component_2", "imported_component_2_2"])
+})
