@@ -7,6 +7,7 @@ import type { BoardConversionContext } from "./board-conversion-context"
 export function generateCopperPoursTsx(
   circuitJson: AnyCircuitElement[],
   context?: BoardConversionContext & {
+    preserveUnassignedPours?: boolean
     copperPourMode?: "preserve" | "recompute"
   },
 ): string[] {
@@ -31,15 +32,20 @@ export function generateCopperPoursTsx(
         : undefined
       const sourceNetName =
         resolvedSourceNetName ??
-        getUnassignedCopperPourNetName({
-          pcbCopperPourId: pour.pcb_copper_pour_id,
-          reservedNetNames,
-        })
+        (context?.preserveUnassignedPours && !pour.source_net_id
+          ? null
+          : getUnassignedCopperPourNetName({
+              pcbCopperPourId: pour.pcb_copper_pour_id,
+              reservedNetNames,
+            }))
 
       const outline = getCopperPourOutline(pour)
       if (!outline || outline.length < 3) return []
-      usedNetNames.add(sourceNetName)
-      const netSelector = `net[name=${JSON.stringify(sourceNetName)}]`
+      if (sourceNetName !== null) usedNetNames.add(sourceNetName)
+      const netSelector =
+        sourceNetName === null
+          ? null
+          : `net[name=${JSON.stringify(sourceNetName)}]`
 
       return [
         `<copperpour layer={${JSON.stringify(pour.layer)}} connectsTo={${JSON.stringify(netSelector)}} outline={${JSON.stringify(outline)}} ${clearanceAttributes} useThermalReliefs={false} coveredWithSolderMask={${pour.covered_with_solder_mask ?? true}} />`,

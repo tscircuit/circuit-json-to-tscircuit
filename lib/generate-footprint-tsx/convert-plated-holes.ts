@@ -70,7 +70,7 @@ export const convertPlatedHoles: FootprintElementConverter = (
           platedHole.hole_shape === undefined
             ? ""
             : ` holeShape="${platedHole.hole_shape}"`
-        }${formatSolderMaskAttrs(platedHole)}${holeSizeAttrs} padOutline={${JSON.stringify(platedHole.pad_outline)}} holeOffsetX="${mmStr(platedHole.hole_offset_x ?? 0)}" holeOffsetY="${mmStr(platedHole.hole_offset_y ?? 0)}" shape="hole_with_polygon_pad" />`,
+        }${formatSolderMaskAttrs(platedHole)}${holeSizeAttrs}${formatPcbRotationAttr(platedHole.ccw_rotation)} padOutline={${JSON.stringify(platedHole.pad_outline)}} holeOffsetX="${mmStr(platedHole.hole_offset_x ?? 0)}" holeOffsetY="${mmStr(platedHole.hole_offset_y ?? 0)}" shape="hole_with_polygon_pad" />`,
       )
     }
   }

@@ -5,11 +5,13 @@ export const convertCopperPours: BoardConverterStage = ({
   boardChildren,
   circuitJson,
   footprintConversionContext,
+  preserveUnassignedPours,
   copperPourMode,
 }) => {
   boardChildren.push(
     ...generateCopperPoursTsx(circuitJson, {
       ...footprintConversionContext,
+      preserveUnassignedPours,
       copperPourMode,
     }),
   )
