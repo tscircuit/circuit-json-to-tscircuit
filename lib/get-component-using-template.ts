@@ -25,9 +25,11 @@ export const getComponentUsingTemplate = ({
   const pinAttributes = getPinAttributes(circuitJson)
   const pinLabelsBinding =
     componentName === "pinLabels" ? "componentPinLabels" : "pinLabels"
+  const aliasesChipProps = componentName === "ChipProps"
+  const chipPropsBinding = aliasesChipProps ? "GeneratedChipProps" : "ChipProps"
   return `
-import { type ChipProps } from "tscircuit"
-${pinLabels ? `const ${pinLabelsBinding} = ${JSON.stringify(pinLabels, null, "  ")} as const\n` : ""}export const ${componentName} = (props: ChipProps${pinLabels ? `<typeof ${pinLabelsBinding}>` : ""}) => (
+import { type ChipProps${aliasesChipProps ? ` as ${chipPropsBinding}` : ""} } from "tscircuit"
+${pinLabels ? `const ${pinLabelsBinding} = ${JSON.stringify(pinLabels, null, "  ")} as const\n` : ""}export const ${componentName} = (props: ${chipPropsBinding}${pinLabels ? `<typeof ${pinLabelsBinding}>` : ""}) => (
   <chip
     ${footprintTsx ? `footprint={${footprintTsx}}` : ""}
     ${symbolTsx ? `symbol={${symbolTsx}}` : ""}
