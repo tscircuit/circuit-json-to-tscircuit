@@ -81,6 +81,7 @@ describe("getBrepCopperPourOutline", () => {
     expect(
       getBrepCopperPourOutline({
         outer_ring: { vertices: [] },
+        inner_rings: [],
       }),
     ).toBeUndefined()
 
@@ -92,6 +93,7 @@ describe("getBrepCopperPourOutline", () => {
             { x: 1, y: 0 },
           ],
         },
+        inner_rings: [],
       }),
     ).toBeUndefined()
   })
