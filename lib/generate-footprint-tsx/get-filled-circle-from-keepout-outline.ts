@@ -98,7 +98,9 @@ export const getFilledCircleFromKeepoutOutline = (
     return null
 
   const strokeRadius = keepout.stroke_width / 2
-  if (strokeRadius < centerlineRadius) return null
+  if (!Number.isFinite(strokeRadius) || strokeRadius < centerlineRadius) {
+    return null
+  }
 
   return { center, radius: centerlineRadius + strokeRadius }
 }

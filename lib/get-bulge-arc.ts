@@ -18,11 +18,26 @@ export const getBulgeArc = ({
   start: BulgePoint
 }): BulgeArc | null => {
   const bulge = start.bulge ?? 0
+  if (
+    !Number.isFinite(bulge) ||
+    !Number.isFinite(start.x) ||
+    !Number.isFinite(start.y) ||
+    !Number.isFinite(end.x) ||
+    !Number.isFinite(end.y)
+  ) {
+    return null
+  }
   const deltaX = end.x - start.x
   const deltaY = end.y - start.y
   const chordLength = Math.hypot(deltaX, deltaY)
 
-  if (Math.abs(bulge) < 1e-12 || chordLength < 1e-12) return null
+  if (
+    !Number.isFinite(chordLength) ||
+    Math.abs(bulge) < 1e-12 ||
+    chordLength < 1e-12
+  ) {
+    return null
+  }
 
   const centerOffset = (chordLength * (1 - bulge * bulge)) / (4 * bulge)
   const midpoint = {

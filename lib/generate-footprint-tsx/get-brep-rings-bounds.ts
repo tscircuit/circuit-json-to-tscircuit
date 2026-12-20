@@ -13,18 +13,26 @@ export interface BrepRingsBounds {
 export const getBrepRingsBounds = (
   rings: SilkscreenRing[],
 ): BrepRingsBounds | null => {
-  const boundaryPoints = rings.flatMap(getRingBoundaryPoints)
-  if (boundaryPoints.length === 0) return null
+  let minX = Number.POSITIVE_INFINITY
+  let minY = Number.POSITIVE_INFINITY
+  let maxX = Number.NEGATIVE_INFINITY
+  let maxY = Number.NEGATIVE_INFINITY
 
-  const xs = boundaryPoints.map((point) => point.x)
-  const ys = boundaryPoints.map((point) => point.y)
-
-  return {
-    maxX: Math.max(...xs),
-    maxY: Math.max(...ys),
-    minX: Math.min(...xs),
-    minY: Math.min(...ys),
+  for (const ring of rings) {
+    for (const point of getRingBoundaryPoints(ring)) {
+      if (!Number.isFinite(point.x) || !Number.isFinite(point.y)) continue
+      if (point.x < minX) minX = point.x
+      if (point.y < minY) minY = point.y
+      if (point.x > maxX) maxX = point.x
+      if (point.y > maxY) maxY = point.y
+    }
   }
+
+  if (minX === Number.POSITIVE_INFINITY || minY === Number.POSITIVE_INFINITY) {
+    return null
+  }
+
+  return { maxX, maxY, minX, minY }
 }
 
 const getRingBoundaryPoints = (ring: SilkscreenRing): BulgePoint[] => {
