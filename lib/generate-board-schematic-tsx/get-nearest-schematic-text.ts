@@ -40,7 +40,10 @@ const getSchematicTextAxisDistances = ({
   schematicText: SchematicText
   schematicComponent: SchematicComponent
 }): { alongAxis: number; acrossAxis: number } => {
-  const rotationRadians = schematicText.rotation * DEGREES_TO_RADIANS
+  const rotationDegrees = Number.isFinite(schematicText.rotation)
+    ? schematicText.rotation
+    : 0
+  const rotationRadians = rotationDegrees * DEGREES_TO_RADIANS
   const deltaX = schematicComponent.center.x - schematicText.position.x
   const deltaY = schematicComponent.center.y - schematicText.position.y
   return {
@@ -59,15 +62,19 @@ const getSchematicTextAxisRange = ({
   schematicText: SchematicText
   maximumDistance: number
 }): { minimum: number; maximum: number } => {
+  const fontSize = Number.isFinite(schematicText.font_size)
+    ? schematicText.font_size
+    : 0
   const maximumTextAdvance =
-    Array.from(schematicText.text).length * schematicText.font_size
-  if (schematicText.anchor.includes("left")) {
+    Array.from(schematicText.text ?? "").length * fontSize
+  const anchor = schematicText.anchor ?? "center"
+  if (anchor.includes("left")) {
     return {
       minimum: -maximumDistance,
       maximum: maximumTextAdvance + maximumDistance,
     }
   }
-  if (schematicText.anchor.includes("right")) {
+  if (anchor.includes("right")) {
     return {
       minimum: -maximumTextAdvance - maximumDistance,
       maximum: maximumDistance,

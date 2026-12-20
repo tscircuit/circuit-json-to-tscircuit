@@ -12,6 +12,7 @@ export const getBrepCopperPourOutline = (
     flattenBrepRing(brepShape.outer_ring.vertices),
     "ccw",
   )
+  if (outline.length < 3) return undefined
   const holes = (brepShape.inner_rings ?? [])
     .map((ring) => withWinding(flattenBrepRing(ring.vertices), "cw"))
     .filter((ring) => ring.length >= 3)

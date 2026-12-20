@@ -19,8 +19,8 @@ export const matchSymbolPortsByPinIdentity = ({
   sourcePorts: SourcePort[]
   symbol: SchSymbol
   includeSchematicPinNumbers?: boolean
-}): SchematicSymbolPortMatch[] =>
-  symbol.ports.flatMap((symbolPort) => {
+}): SchematicSymbolPortMatch[] => {
+  const candidateMatches = symbol.ports.flatMap((symbolPort) => {
     const candidates = schematicPorts.filter((schematicPort) => {
       const sourcePort = sourcePorts.find(
         (port) => port.source_port_id === schematicPort.source_port_id,
@@ -46,3 +46,16 @@ export const matchSymbolPortsByPinIdentity = ({
       ? [{ symbolPort, schematicPort: candidates[0]! }]
       : []
   })
+
+  const matchCountsBySchematicPort = new Map<SchematicPort, number>()
+  for (const match of candidateMatches) {
+    matchCountsBySchematicPort.set(
+      match.schematicPort,
+      (matchCountsBySchematicPort.get(match.schematicPort) ?? 0) + 1,
+    )
+  }
+
+  return candidateMatches.filter(
+    (match) => matchCountsBySchematicPort.get(match.schematicPort) === 1,
+  )
+}

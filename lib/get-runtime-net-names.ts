@@ -89,7 +89,7 @@ const getCanonicalSourceNetIdBySourceNetId = (
 
   for (const element of circuitJson) {
     if (element.type !== "source_trace") continue
-    const sourceNetIds = element.connected_source_net_ids.filter(
+    const sourceNetIds = (element.connected_source_net_ids ?? []).filter(
       (sourceNetId) => parentSourceNetIdBySourceNetId.has(sourceNetId),
     )
     const firstSourceNetId = sourceNetIds[0]
