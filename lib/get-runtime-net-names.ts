@@ -126,21 +126,19 @@ const findCanonicalSourceNetId = ({
   parentSourceNetIdBySourceNetId,
   sourceNetId,
 }: {
-  parentSourceNetIdBySourceNetId: ReadonlyMap<SourceNetId, SourceNetId>
+  parentSourceNetIdBySourceNetId: Map<SourceNetId, SourceNetId>
   sourceNetId: SourceNetId
 }): SourceNetId => {
   let currentSourceNetId = sourceNetId
-  const visitedSourceNetIds = new Set<SourceNetId>()
-  while (!visitedSourceNetIds.has(currentSourceNetId)) {
-    visitedSourceNetIds.add(currentSourceNetId)
-    const parentSourceNetId =
-      parentSourceNetIdBySourceNetId.get(currentSourceNetId)
-    if (!parentSourceNetId || parentSourceNetId === currentSourceNetId) {
-      return currentSourceNetId
-    }
-    currentSourceNetId = parentSourceNetId
+  // Each union links two distinct roots, so paths cannot contain cycles.
+  while (true) {
+    const parent = parentSourceNetIdBySourceNetId.get(currentSourceNetId)
+    if (!parent || parent === currentSourceNetId) return currentSourceNetId
+    const grandparent = parentSourceNetIdBySourceNetId.get(parent)
+    if (!grandparent) return parent
+    parentSourceNetIdBySourceNetId.set(currentSourceNetId, grandparent)
+    currentSourceNetId = grandparent
   }
-  return currentSourceNetId
 }
 
 const getUniqueRuntimeNetName = (
