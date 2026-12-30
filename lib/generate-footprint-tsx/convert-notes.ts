@@ -1,6 +1,6 @@
 import { su } from "@tscircuit/soup-util"
 import type { FootprintElementConverter } from "./converter-types"
-import { escapeJsxText } from "./footprint-tsx-attribute-formatters/escape-jsx-text"
+import { formatTextAttr } from "./footprint-tsx-attribute-formatters/format-text-attr"
 import { convertPcbNoteDimension } from "./convert-pcb-note-dimension"
 
 export const convertNotes: FootprintElementConverter = (circuitJson) => {
@@ -16,7 +16,7 @@ export const convertNotes: FootprintElementConverter = (circuitJson) => {
     const colorAttr = noteText.color ? ` color="${noteText.color}"` : ""
 
     elementStrings.push(
-      `<pcbnotetext pcbX={${anchorPosition.x}} pcbY={${anchorPosition.y}} anchorAlignment="${noteText.anchor_alignment ?? "center"}" font="${noteText.font ?? "tscircuit2024"}" fontSize={${noteText.font_size ?? 0}} text="${escapeJsxText(noteText.text)}"${colorAttr} />`,
+      `<pcbnotetext pcbX={${anchorPosition.x}} pcbY={${anchorPosition.y}} anchorAlignment="${noteText.anchor_alignment ?? "center"}" font="${noteText.font ?? "tscircuit2024"}" fontSize={${noteText.font_size ?? 0}} ${formatTextAttr(noteText.text)}${colorAttr} />`,
     )
   }
 

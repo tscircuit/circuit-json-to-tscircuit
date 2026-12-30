@@ -1,8 +1,9 @@
 export const formatTextAttr = (
-  text: string,
+  value: string | null | undefined,
   referenceParts?: readonly string[],
 ): string => {
   if (!referenceParts || referenceParts.length < 2) {
+    const text = value ?? ""
     return /["&<>\\\r\n]/.test(text)
       ? `text={${JSON.stringify(text)}}`
       : `text="${text}"`
