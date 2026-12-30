@@ -14,11 +14,15 @@ import { convertSilkscreenGraphics } from "./generate-footprint-tsx/convert-silk
 import { convertSilkscreenText } from "./generate-footprint-tsx/convert-silkscreen-text"
 import { convertSmtPads } from "./generate-footprint-tsx/convert-smt-pads"
 import { convertVias } from "./generate-footprint-tsx/convert-vias"
-import type { FootprintElementConverter } from "./generate-footprint-tsx/converter-types"
+import type {
+  FootprintElementConverter,
+  ReferenceTextBindings,
+} from "./generate-footprint-tsx/converter-types"
 
 export const generateFootprintTsx = (
   circuitJson: AnyCircuitElement[],
   context?: BoardConversionContext,
+  referenceTextBindings?: ReferenceTextBindings,
 ): string | null => {
   const converters: FootprintElementConverter[] = [
     convertHoles,
@@ -37,7 +41,7 @@ export const generateFootprintTsx = (
     convertCourtyard,
   ]
   const elementStrings = converters.flatMap((convert) =>
-    convert(circuitJson, context),
+    convert(circuitJson, context, referenceTextBindings),
   )
 
   if (elementStrings.length === 0) {

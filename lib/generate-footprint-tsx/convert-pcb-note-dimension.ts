@@ -1,5 +1,5 @@
 import type { PcbNoteDimension } from "circuit-json"
-import { escapeJsxText } from "./footprint-tsx-attribute-formatters/escape-jsx-text"
+import { formatTextAttr } from "./footprint-tsx-attribute-formatters/format-text-attr"
 
 export const convertPcbNoteDimension = (
   dimension: PcbNoteDimension,
@@ -30,7 +30,7 @@ export const convertPcbNoteDimension = (
     )
   }
   if (dimension.text !== undefined) {
-    attrs.push(`text="${escapeJsxText(dimension.text)}"`)
+    attrs.push(formatTextAttr(dimension.text))
   }
   if (dimension.color !== undefined) attrs.push(`color="${dimension.color}"`)
   if (dimension.layer === "bottom") attrs.push(`layer="bottom"`)

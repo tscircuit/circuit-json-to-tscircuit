@@ -1,5 +1,6 @@
 import type { AnyCircuitElement } from "circuit-json"
 import { generateFootprintTsx } from "./generate-footprint-tsx"
+import type { ReferenceTextBindings } from "./generate-footprint-tsx/converter-types"
 import { generateSymbolTsx } from "./generate-symbol-tsx"
 import { getPinAttributes } from "./get-pin-attributes"
 
@@ -10,6 +11,7 @@ export interface ComponentTemplateParams {
   circuitJson: AnyCircuitElement[]
   supplierPartNumbers?: Record<string, string[]>
   manufacturerPartNumber?: string
+  referenceTextBindings?: ReferenceTextBindings
 }
 
 export const getComponentUsingTemplate = ({
@@ -19,8 +21,13 @@ export const getComponentUsingTemplate = ({
   circuitJson,
   supplierPartNumbers,
   manufacturerPartNumber,
+  referenceTextBindings,
 }: ComponentTemplateParams) => {
-  const footprintTsx = generateFootprintTsx(circuitJson)
+  const footprintTsx = generateFootprintTsx(
+    circuitJson,
+    undefined,
+    referenceTextBindings,
+  )
   const symbolTsx = generateSymbolTsx(circuitJson)
   const pinAttributes = getPinAttributes(circuitJson)
   return `

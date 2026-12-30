@@ -1,12 +1,12 @@
 import { su } from "@tscircuit/soup-util"
 import type { FootprintElementConverter } from "./converter-types"
-import { escapeJsxText } from "./footprint-tsx-attribute-formatters/escape-jsx-text"
-import { normalizeFootprintReferenceText } from "./footprint-tsx-attribute-formatters/normalize-footprint-reference-text"
+import { formatTextAttr } from "./footprint-tsx-attribute-formatters/format-text-attr"
 import { convertPcbNoteDimension } from "./convert-pcb-note-dimension"
 
 export const convertNotes: FootprintElementConverter = (
   circuitJson,
-  context,
+  _context,
+  referenceTextBindings,
 ) => {
   const noteTexts = su(circuitJson).pcb_note_text.list()
   const noteRects = su(circuitJson).pcb_note_rect.list()
@@ -17,15 +17,14 @@ export const convertNotes: FootprintElementConverter = (
 
   for (const noteText of noteTexts) {
     const anchorPosition = noteText.anchor_position ?? { x: 0, y: 0 }
-    const colorAttr = noteText.color ? ` color="${noteText.color}"` : ""
-    const resolvedText = normalizeFootprintReferenceText(
+    const textAttr = formatTextAttr(
       noteText.text,
-      circuitJson,
-      context,
+      referenceTextBindings?.[noteText.pcb_note_text_id],
     )
+    const colorAttr = noteText.color ? ` color="${noteText.color}"` : ""
 
     elementStrings.push(
-      `<pcbnotetext pcbX={${anchorPosition.x}} pcbY={${anchorPosition.y}} anchorAlignment="${noteText.anchor_alignment ?? "center"}" font="${noteText.font ?? "tscircuit2024"}" fontSize={${noteText.font_size ?? 0}} text="${escapeJsxText(resolvedText)}"${colorAttr} />`,
+      `<pcbnotetext pcbX={${anchorPosition.x}} pcbY={${anchorPosition.y}} anchorAlignment="${noteText.anchor_alignment ?? "center"}" font="${noteText.font ?? "tscircuit2024"}" fontSize={${noteText.font_size ?? 0}} ${textAttr}${colorAttr} />`,
     )
   }
 
