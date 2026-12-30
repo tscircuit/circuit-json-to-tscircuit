@@ -1,12 +1,11 @@
+import { formatJsxStringAttribute } from "../../format-jsx-string-attribute"
+
 export const formatTextAttr = (
   value: string | null | undefined,
   referenceParts?: readonly string[],
 ): string => {
   if (!referenceParts || referenceParts.length < 2) {
-    const text = value ?? ""
-    return /["&<>\\\r\n]/.test(text)
-      ? `text={${JSON.stringify(text)}}`
-      : `text="${text}"`
+    return `text=${formatJsxStringAttribute(value)}`
   }
   if (referenceParts.length === 2 && referenceParts.every((part) => !part)) {
     return "text={props.name}"
