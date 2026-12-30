@@ -150,3 +150,43 @@ test("unbound text retains literal reference-looking values", () => {
   expect(tsx).toContain('text="REF**"')
   expect(tsx).toContain('text="Ref: REF** / REF**"')
 })
+
+test("only explicitly bound PCB notes use each footprint instance name", async () => {
+  const note = {
+    type: "pcb_note_text",
+    text: "Check REF**",
+    font: "tscircuit2024",
+    font_size: 0.5,
+    anchor_alignment: "center",
+    layer: "top",
+    color: "#ffffff",
+  } as const
+  const tsx = convertCircuitJsonToTscircuit(
+    [
+      { ...note, pcb_note_text_id: "bound", anchor_position: { x: 0, y: 1 } },
+      {
+        ...note,
+        pcb_note_text_id: "literal",
+        anchor_position: { x: 0, y: -1 },
+      },
+    ],
+    {
+      componentName: "InspectionNotes",
+      referenceTextBindings: { bound: ["Check ", ""] },
+    },
+  )
+  const output = await runTscircuitCode(`${tsx}
+    export default () => <board width={18} height={8} routingDisabled>
+      <InspectionNotes name="U1" pcbX={-4} />
+      <InspectionNotes name="U2" pcbX={4} />
+    </board>
+  `)
+  const notes = output.filter((element) => element.type === "pcb_note_text")
+  expect(notes).toHaveLength(4)
+  expect(notes).toMatchObject([
+    { text: "Check U1", anchor_position: { x: -4, y: 1 } },
+    { text: "Check REF**", anchor_position: { x: -4, y: -1 } },
+    { text: "Check U2", anchor_position: { x: 4, y: 1 } },
+    { text: "Check REF**", anchor_position: { x: 4, y: -1 } },
+  ])
+})
