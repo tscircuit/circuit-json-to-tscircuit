@@ -1,10 +1,14 @@
 import { su } from "@tscircuit/soup-util"
 import { formatPcbRotationAttr } from "./footprint-tsx-attribute-formatters/format-pcb-rotation-attr"
 import type { FootprintElementConverter } from "./converter-types"
-import { escapeJsxText } from "./footprint-tsx-attribute-formatters/escape-jsx-text"
+import { formatTextAttr } from "./footprint-tsx-attribute-formatters/format-text-attr"
 import { convertFabricationNoteDimension } from "./convert-fabrication-note-dimension"
 
-export const convertFabrication: FootprintElementConverter = (circuitJson) => {
+export const convertFabrication: FootprintElementConverter = (
+  circuitJson,
+  _context,
+  referenceTextBindings,
+) => {
   const fabricationNotePaths = su(circuitJson).pcb_fabrication_note_path.list()
   const fabricationNoteTexts = su(circuitJson).pcb_fabrication_note_text.list()
   const fabricationNoteRects = su(circuitJson).pcb_fabrication_note_rect.list()
@@ -34,7 +38,10 @@ export const convertFabrication: FootprintElementConverter = (circuitJson) => {
       `pcbX={${anchorPosition.x}}`,
       `pcbY={${anchorPosition.y}}`,
       `anchorAlignment="${fabText.anchor_alignment ?? "center"}"`,
-      `text="${escapeJsxText(fabText.text)}"`,
+      formatTextAttr(
+        fabText.text,
+        referenceTextBindings?.[fabText.pcb_fabrication_note_text_id],
+      ),
     ]
 
     if (fabText.font !== undefined) {

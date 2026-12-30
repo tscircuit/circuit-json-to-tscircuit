@@ -1,8 +1,12 @@
 import { su } from "@tscircuit/soup-util"
 import type { FootprintElementConverter } from "./converter-types"
-import { escapeJsxText } from "./footprint-tsx-attribute-formatters/escape-jsx-text"
+import { formatTextAttr } from "./footprint-tsx-attribute-formatters/format-text-attr"
 
-export const convertCopperText: FootprintElementConverter = (circuitJson) => {
+export const convertCopperText: FootprintElementConverter = (
+  circuitJson,
+  _context,
+  referenceTextBindings,
+) => {
   const copperTexts = su(circuitJson).pcb_copper_text.list()
   const elementStrings: string[] = []
 
@@ -12,7 +16,10 @@ export const convertCopperText: FootprintElementConverter = (circuitJson) => {
       `pcbX={${anchorPosition.x}}`,
       `pcbY={${anchorPosition.y}}`,
       `anchorAlignment="${copperText.anchor_alignment ?? "center"}"`,
-      `text="${escapeJsxText(copperText.text)}"`,
+      formatTextAttr(
+        copperText.text,
+        referenceTextBindings?.[copperText.pcb_copper_text_id],
+      ),
     ]
 
     if (copperText.font !== undefined) {
