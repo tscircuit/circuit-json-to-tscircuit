@@ -14,9 +14,10 @@ export const convertNotes: FootprintElementConverter = (circuitJson) => {
   for (const noteText of noteTexts) {
     const anchorPosition = noteText.anchor_position ?? { x: 0, y: 0 }
     const colorAttr = noteText.color ? ` color="${noteText.color}"` : ""
+    const layerAttr = noteText.layer === "bottom" ? ` layer="bottom"` : ""
 
     elementStrings.push(
-      `<pcbnotetext pcbX={${anchorPosition.x}} pcbY={${anchorPosition.y}} anchorAlignment="${noteText.anchor_alignment ?? "center"}" font="${noteText.font ?? "tscircuit2024"}" fontSize={${noteText.font_size ?? 0}} ${formatTextAttr(noteText.text)}${colorAttr} />`,
+      `<pcbnotetext pcbX={${anchorPosition.x}} pcbY={${anchorPosition.y}} anchorAlignment="${noteText.anchor_alignment ?? "center"}" font="${noteText.font ?? "tscircuit2024"}" fontSize={${noteText.font_size ?? 0}} ${formatTextAttr(noteText.text)}${colorAttr}${layerAttr} />`,
     )
   }
 
@@ -45,6 +46,9 @@ export const convertNotes: FootprintElementConverter = (circuitJson) => {
     if (noteRect.corner_radius !== undefined) {
       attrs.push(`cornerRadius={${noteRect.corner_radius}}`)
     }
+    if (noteRect.layer === "bottom") {
+      attrs.push(`layer="bottom"`)
+    }
 
     elementStrings.push(`<pcbnoterect ${attrs.join(" ")} />`)
   }
@@ -57,6 +61,9 @@ export const convertNotes: FootprintElementConverter = (circuitJson) => {
     }
     if (notePath.color !== undefined) {
       attrs.push(`color="${notePath.color}"`)
+    }
+    if (notePath.layer === "bottom") {
+      attrs.push(`layer="bottom"`)
     }
 
     elementStrings.push(`<pcbnotepath ${attrs.join(" ")} />`)
@@ -78,6 +85,9 @@ export const convertNotes: FootprintElementConverter = (circuitJson) => {
     }
     if (noteLine.is_dashed !== undefined) {
       attrs.push(`isDashed={${noteLine.is_dashed}}`)
+    }
+    if (noteLine.layer === "bottom") {
+      attrs.push(`layer="bottom"`)
     }
 
     elementStrings.push(`<pcbnoteline ${attrs.join(" ")} />`)
